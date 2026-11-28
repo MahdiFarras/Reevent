@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F4F2"/>
+      <stop offset="100%" stop-color="#DCE6D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="0" y="385" width="800" height="115" fill="#D2DDD4"/>
+  <ellipse cx="400" cy="412" rx="230" ry="18" fill="#1F4D3A" opacity="0.14"/>
+  <!-- Booth Header Poles -->
+  <rect x="225" y="105" width="12" height="200" fill="#7D8F85"/>
+  <rect x="563" y="105" width="12" height="200" fill="#7D8F85"/>
+  <!-- Blank Reusable Header Board -->
+  <rect x="210" y="85" width="380" height="72" rx="8" fill="#FFFFFF" stroke="#1F4D3A" stroke-width="4"/>
+  <rect x="226" y="100" width="348" height="42" rx="4" fill="#DCE6D9"/>
+  <!-- Foldable Booth Counter Table -->
+  <rect x="200" y="258" width="400" height="16" rx="4" fill="#1F4D3A"/>
+  <rect x="216" y="274" width="368" height="132" rx="6" fill="#FFFFFF" stroke="#A8BFA3" stroke-width="3"/>
+  <line x1="335" y1="274" x2="335" y2="406" stroke="#DCE6D9" stroke-width="2"/>
+  <line x1="465" y1="274" x2="465" y2="406" stroke="#DCE6D9" stroke-width="2"/>
+  <rect x="240" y="294" width="320" height="88" rx="4" fill="#F2F4F2"/>
+  <!-- Side brochure stand -->
+  <rect x="635" y="235" width="60" height="170" rx="6" fill="#FFFFFF" stroke="#A8BFA3" stroke-width="2"/>
+  <rect x="646" y="255" width="38" height="26" rx="3" fill="#DCE6D9"/>
+  <rect x="646" y="295" width="38" height="26" rx="3" fill="#DCE6D9"/>
+</svg>

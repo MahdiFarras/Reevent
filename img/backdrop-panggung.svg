@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF3EE"/>
+      <stop offset="100%" stop-color="#DCE6D9"/>
+    </linearGradient>
+    <linearGradient id="canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F7F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="0" y="390" width="800" height="110" fill="#D2DDD4"/>
+  <ellipse cx="400" cy="415" rx="250" ry="18" fill="#1F4D3A" opacity="0.12"/>
+  <!-- Aluminum Spider Frame Structure behind -->
+  <g stroke="#7A8B82" stroke-width="4" fill="none">
+    <line x1="165" y1="95" x2="165" y2="412"/>
+    <line x1="635" y1="95" x2="635" y2="412"/>
+    <line x1="165" y1="412" x2="215" y2="425"/>
+    <line x1="635" y1="412" x2="585" y2="425"/>
+    <line x1="165" y1="412" x2="120" y2="422"/>
+    <line x1="635" y1="412" x2="680" y2="422"/>
+  </g>
+  <!-- Backdrop Frame -->
+  <rect x="170" y="88" width="460" height="310" rx="6" fill="#2A3832"/>
+  <rect x="180" y="98" width="440" height="290" rx="3" fill="url(#canvas)" stroke="#A8BFA3" stroke-width="2"/>
+  <!-- Subtle panel seams -->
+  <line x1="290" y1="98" x2="290" y2="388" stroke="#E4ECE6" stroke-width="2"/>
+  <line x1="400" y1="98" x2="400" y2="388" stroke="#E4ECE6" stroke-width="2"/>
+  <line x1="510" y1="98" x2="510" y2="388" stroke="#E4ECE6" stroke-width="2"/>
+  <line x1="180" y1="195" x2="620" y2="195" stroke="#EEF3EE" stroke-width="1.5"/>
+  <line x1="180" y1="292" x2="620" y2="292" stroke="#EEF3EE" stroke-width="1.5"/>
+  <!-- Minimalist geometric accent -->
+  <rect x="206" y="124" width="388" height="238" rx="4" fill="none" stroke="#DCE6D9" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="400" cy="243" r="44" fill="#DCE6D9" opacity="0.65"/>
+  <path d="M385 243h30M400 228v30" stroke="#1F4D3A" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <!-- Spotlight glow -->
+  <polygon points="240,0 320,0 265,98 185,98" fill="#FFFFFF" opacity="0.28"/>
+  <polygon points="480,0 560,0 615,98 535,98" fill="#FFFFFF" opacity="0.28"/>
+  <!-- Carry bag beside frame -->
+  <rect x="75" y="340" width="66" height="72" rx="10" fill="#1F4D3A" opacity="0.88"/>
+  <path d="M92 340c0-14 32-14 32 0" fill="none" stroke="#1F4D3A" stroke-width="4"/>
+</svg>

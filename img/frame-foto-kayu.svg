@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F4F2"/>
+      <stop offset="100%" stop-color="#DCE6D9"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C99B6B"/>
+      <stop offset="100%" stop-color="#9E7247"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="0" y="395" width="800" height="105" fill="#D5E0D7"/>
+  <ellipse cx="400" cy="422" rx="190" ry="16" fill="#1F4D3A" opacity="0.14"/>
+  <!-- Wooden Photobooth Frame 2x2m -->
+  <rect x="240" y="75" width="320" height="320" rx="4" fill="none" stroke="url(#wood)" stroke-width="26"/>
+  <rect x="253" y="88" width="294" height="294" fill="#FFFFFF" opacity="0.35"/>
+  <!-- Support legs -->
+  <rect x="220" y="395" width="76" height="16" rx="4" fill="#8C6239"/>
+  <rect x="504" y="395" width="76" height="16" rx="4" fill="#8C6239"/>
+  <line x1="242" y1="355" x2="225" y2="395" stroke="#8C6239" stroke-width="10"/>
+  <line x1="558" y1="355" x2="575" y2="395" stroke="#8C6239" stroke-width="10"/>
+  <!-- Corner butterfly joints -->
+  <circle cx="240" cy="75" r="5" fill="#5D4024"/>
+  <circle cx="560" cy="75" r="5" fill="#5D4024"/>
+  <circle cx="240" cy="395" r="5" fill="#5D4024"/>
+  <circle cx="560" cy="395" r="5" fill="#5D4024"/>
+  <!-- Subtle botanical accent on top corner -->
+  <circle cx="268" cy="100" r="18" fill="#A8BFA3" opacity="0.8"/>
+  <circle cx="294" cy="88" r="13" fill="#1F4D3A" opacity="0.7"/>
+  <circle cx="254" cy="126" r="12" fill="#DCE6D9"/>
+  <!-- Floor plant prop -->
+  <rect x="615" y="340" width="48" height="58" rx="6" fill="#FFFFFF" stroke="#A8BFA3" stroke-width="2"/>
+  <ellipse cx="639" cy="316" rx="26" ry="30" fill="#1F4D3A" opacity="0.75"/>
+</svg>
