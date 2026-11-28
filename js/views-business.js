@@ -68,13 +68,13 @@
     return '' +
       '<div class="explore-header">' +
         '<div class="container">' +
-          '<span class="pill pill-sage" style="margin-bottom:10px;">Transparansi Desain &amp; Kelayakan Bisnis</span>' +
-          '<h1>Alur UI/UX Interaktif &amp; Strategi Keuntungan RE:EVENT</h1>' +
-          '<p>Menjawab 3 masukan utama: kejelasan alur UI/UX di layar, revisi sumber keuntungan agar tidak bertumpu pada margin tipis, dan transparansi batasan MVP tanpa overclaim.</p>' +
+          '<span class="pill pill-sage" style="margin-bottom:10px;">Tentang Re:Event</span>' +
+          '<h1>Alur Penggunaan &amp; Model Bisnis</h1>' +
+          '<p>Klik langkah di bawah untuk mencoba langsung, atau geser simulator untuk menguji skema pendapatan.</p>' +
           '<div class="page-subnav">' +
-            '<a href="#sec-flow" class="btn ' + (activeSection === 'flow' || !activeSection ? 'btn-primary' : 'btn-outline') + ' btn-sm">1. Alur UI/UX Interaktif</a>' +
-            '<a href="#sec-revenue" class="btn ' + (activeSection === 'revenue' ? 'btn-primary' : 'btn-outline') + ' btn-sm">2. Strategi Keuntungan &amp; Simulasi BEP</a>' +
-            '<a href="#sec-roadmap" class="btn ' + (activeSection === 'roadmap' ? 'btn-primary' : 'btn-outline') + ' btn-sm">3. Batasan MVP &amp; Roadmap 2026–2028</a>' +
+            '<a href="#sec-flow" class="btn ' + (activeSection === 'flow' || !activeSection ? 'btn-primary' : 'btn-outline') + ' btn-sm">1. Alur UI/UX</a>' +
+            '<a href="#sec-revenue" class="btn ' + (activeSection === 'revenue' ? 'btn-primary' : 'btn-outline') + ' btn-sm">2. Model Keuntungan &amp; BEP</a>' +
+            '<a href="#sec-roadmap" class="btn ' + (activeSection === 'roadmap' ? 'btn-primary' : 'btn-outline') + ' btn-sm">3. Batasan MVP &amp; Roadmap</a>' +
           '</div>' +
         '</div>' +
       '</div>' +

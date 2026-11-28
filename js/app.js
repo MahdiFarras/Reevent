@@ -83,11 +83,11 @@
     var activeRole = user ? user.role : 'guest';
 
     var navItems = [
-      { id: 'home', label: 'Home' },
+      { id: 'home', label: 'Beranda' },
       { id: 'explore', label: 'Explore' },
-      { id: 'business', label: 'Alur & Model Bisnis' },
-      { id: 'list-resource', label: 'List Your Resource' },
-      { id: 'dashboard', label: 'Dashboard' }
+      { id: 'list-resource', label: 'Pasang Listing' },
+      { id: 'dashboard', label: 'Dashboard' },
+      { id: 'business', label: 'Tentang' }
     ];
 
     desktopNavEl.innerHTML = navItems.map(function (it) {
@@ -96,11 +96,11 @@
     }).join('');
 
     var mobileItems = [
-      { id: 'home', label: 'Home', icon: '⌂' },
+      { id: 'home', label: 'Beranda', icon: '⌂' },
       { id: 'explore', label: 'Explore', icon: '⌕' },
-      { id: 'business', label: 'Alur', icon: '⇄' },
       { id: 'list-resource', label: 'Listing', icon: '+' },
-      { id: 'dashboard', label: 'Dashboard', icon: '☰' }
+      { id: 'dashboard', label: 'Dashboard', icon: '☰' },
+      { id: 'business', label: 'Tentang', icon: 'ⓘ' }
     ];
 
     mobileNavEl.innerHTML = mobileItems.map(function (it) {
@@ -108,9 +108,10 @@
       return '<button type="button" class="mobile-nav-btn ' + (active ? 'active' : '') + '" data-action="nav" data-route="' + it.id + '"><span style="font-size:1rem;">' + it.icon + '</span><span>' + it.label + '</span></button>';
     }).join('');
 
-    var roleButtons = document.querySelectorAll('.role-btn[data-action="switch-role"]');
-    for (var i = 0; i < roleButtons.length; i++) {
-      roleButtons[i].classList.toggle('active', roleButtons[i].getAttribute('data-role') === activeRole);
+    var demoBadge = document.getElementById('header-demo-badge');
+    if (demoBadge) {
+      var roleLabels = { guest: 'Mode: Tamu', seeker: 'Mode: Seeker', owner: 'Mode: Owner', admin: 'Mode: Admin' };
+      demoBadge.textContent = roleLabels[activeRole] || 'Mode Demo';
     }
 
     if (user) {
@@ -176,37 +177,42 @@
   }
 
   function openDemoGuideModal() {
+    var activeRole = S.getState().currentUser ? S.getState().currentUser.role : 'guest';
     openModal(
       '<div class="modal-head">' +
-        '<h3>Panduan Demo Cepat RE:EVENT (MVP)</h3>' +
+        '<h3>Mode Demo &amp; Panduan Cepat</h3>' +
         '<button type="button" class="modal-close" data-action="close-modal">×</button>' +
       '</div>' +
-      '<p style="margin:0 0 14px;font-size:0.9rem;color:var(--text-muted);">Pilih salah satu skenario di bawah untuk langsung menguji seluruh alur utama yang dirancang di laporan dan PPT.</p>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">' +
-        '<div style="border:1px solid var(--border);border-radius:12px;padding:14px;">' +
-          '<strong style="color:var(--green-dark);">Skenario 1 · Resource Seeker (Panitia Acara)</strong>' +
-          '<p style="margin:4px 0 10px;font-size:0.84rem;color:var(--text-muted);">Cari material di Surabaya, bandingkan hingga 3 barang, cek bentrok jadwal, lalu ajukan booking.</p>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-action="run-scenario" data-scenario="seeker">Jalankan Skenario Seeker →</button>' +
-        '</div>' +
-        '<div style="border:1px solid var(--border);border-radius:12px;padding:14px;">' +
-          '<strong style="color:var(--green-dark);">Skenario 2 · Resource Owner (Pemilik Material)</strong>' +
-          '<p style="margin:4px 0 10px;font-size:0.84rem;color:var(--text-muted);">Terima/tolak pengajuan booking masuk, tandai selesai, atau buat listing baru dengan Live Preview.</p>' +
-          '<button type="button" class="btn btn-sage btn-sm" data-action="run-scenario" data-scenario="owner">Jalankan Skenario Owner →</button>' +
-        '</div>' +
-        '<div style="border:1px solid var(--border);border-radius:12px;padding:14px;">' +
-          '<strong style="color:var(--green-dark);">Skenario 3 · Admin Moderasi &amp; KPI Evaluasi</strong>' +
-          '<p style="margin:4px 0 10px;font-size:0.84rem;color:var(--text-muted);">Setujui listing menunggu moderasi, tangani laporan pengguna, dan lihat metrik evaluasi Bab 3.4.3.</p>' +
-          '<button type="button" class="btn btn-outline btn-sm" data-action="run-scenario" data-scenario="admin">Jalankan Skenario Admin →</button>' +
-        '</div>' +
-        '<div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg-soft);">' +
-          '<strong style="color:var(--green-dark);">Skenario 4 · Alur UI/UX &amp; Simulator Model Keuntungan</strong>' +
-          '<p style="margin:4px 0 10px;font-size:0.84rem;color:var(--text-muted);">Lihat diagram alur berukuran besar &amp; uji kalkulator multi-stream revenue untuk mengatasi margin tipis.</p>' +
-          '<button type="button" class="btn btn-outline btn-sm" data-action="run-scenario" data-scenario="business">Buka Alur &amp; Simulator Bisnis →</button>' +
+      '<div style="background:var(--bg-soft);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px;">' +
+        '<small style="display:block;font-weight:800;color:var(--green-dark);margin-bottom:8px;">Ganti Peran 1-Klik:</small>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-sm ' + (activeRole === 'guest' ? 'btn-primary' : 'btn-outline') + '" data-action="switch-role" data-role="guest">Tamu</button>' +
+          '<button type="button" class="btn btn-sm ' + (activeRole === 'seeker' ? 'btn-primary' : 'btn-outline') + '" data-action="switch-role" data-role="seeker">Seeker (Dinda)</button>' +
+          '<button type="button" class="btn btn-sm ' + (activeRole === 'owner' ? 'btn-primary' : 'btn-outline') + '" data-action="switch-role" data-role="owner">Owner (Raka)</button>' +
+          '<button type="button" class="btn btn-sm ' + (activeRole === 'admin' ? 'btn-primary' : 'btn-outline') + '" data-action="switch-role" data-role="admin">Admin</button>' +
         '</div>' +
       '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px;">' +
-        '<small style="color:var(--text-muted);">Semua perubahan tersimpan di browser Anda.</small>' +
-        '<button type="button" class="btn btn-danger-outline btn-sm" data-action="reset-demo-data">Reset Data Demo</button>' +
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">' +
+        '<div style="border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><strong style="color:var(--green-dark);">1. Cari &amp; Booking Material</strong><div style="font-size:0.82rem;color:var(--text-muted);">Filter lokasi, bandingkan, lalu ajukan booking.</div></div>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="run-scenario" data-scenario="seeker">Coba →</button>' +
+        '</div>' +
+        '<div style="border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><strong style="color:var(--green-dark);">2. Kelola Listing &amp; Booking</strong><div style="font-size:0.82rem;color:var(--text-muted);">Terima/tolak sewa atau pasang barang baru.</div></div>' +
+          '<button type="button" class="btn btn-sage btn-sm" data-action="run-scenario" data-scenario="owner">Coba →</button>' +
+        '</div>' +
+        '<div style="border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><strong style="color:var(--green-dark);">3. Moderasi &amp; KPI Admin</strong><div style="font-size:0.82rem;color:var(--text-muted);">Setujui listing, cek laporan &amp; metrik MVP.</div></div>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-action="run-scenario" data-scenario="admin">Coba →</button>' +
+        '</div>' +
+        '<div style="border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--bg-soft);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><strong style="color:var(--green-dark);">4. Alur UX &amp; Simulator Bisnis</strong><div style="font-size:0.82rem;color:var(--text-muted);">Peta alur interaktif &amp; kalkulator BEP.</div></div>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-action="run-scenario" data-scenario="business">Buka →</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--border);padding-top:12px;">' +
+        '<small style="color:var(--text-muted);">Data demo tersimpan lokal di browser.</small>' +
+        '<button type="button" class="btn btn-danger-outline btn-sm" data-action="reset-demo-data">Reset Demo</button>' +
       '</div>'
     );
   }
@@ -342,11 +348,9 @@
 
     var days = Math.max(1, S.calcDays(sVal, eVal));
     var baseTotal = item.price * days;
-    var simServiceFee = Math.max(5000, Math.round(baseTotal * 0.05));
     costBox.innerHTML = '' +
       '<div class="cost-row"><span>' + S.formatRupiah(item.price) + ' × ' + days + ' hari</span><strong>' + S.formatRupiah(baseTotal) + '</strong></div>' +
-      '<div class="cost-row"><span>Simulasi biaya layanan (5%, tahap lanjutan)</span><span>' + S.formatRupiah(simServiceFee) + ' (belum ditagih di MVP)</span></div>' +
-      '<div class="cost-row total"><span>Total Estimasi ke Pemilik (MVP)</span><span>' + S.formatRupiah(baseTotal) + '</span></div>';
+      '<div class="cost-row total"><span>Estimasi Total</span><span>' + S.formatRupiah(baseTotal) + '</span></div>';
   }
 
   function updateListingLivePreview() {
@@ -455,7 +459,8 @@
     } else if (action === 'switch-role') {
       var role = el.getAttribute('data-role');
       S.loginAsRole(role);
-      showToast(role === 'guest' ? 'Beralih ke Mode Tamu (Belum Login).' : 'Masuk sebagai Demo ' + role.toUpperCase() + '.');
+      closeModal();
+      showToast(role === 'guest' ? 'Beralih ke Mode Tamu.' : 'Masuk sebagai Demo ' + role.toUpperCase() + '.');
       render();
     } else if (action === 'logout') {
       S.loginAsRole('guest');

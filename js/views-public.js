@@ -80,8 +80,6 @@
     }).slice(0, 6);
 
     var heroSamples = approved.slice(0, 2);
-    var flowRole = state.ui.homeFlowRole === 'owner' ? 'owner' : 'seeker';
-    var flowObj = data.FLOW_DATA[flowRole];
 
     return '' +
       '<section class="hero">' +
@@ -90,19 +88,19 @@
             '<div>' +
               '<div class="hero-badge">Give Event Materials a Second Life · Surabaya</div>' +
               '<h1>Sewa &amp; Jual Material Acara, Bikin Event <span class="hero-highlight">Makin Praktis!</span></h1>' +
-              '<p class="hero-sub">Habis acara daripada backdrop, banner, frame, dan booth cuma numpuk di sekre, yuk putar lagi bareng panitia &amp; komunitas acara se-Surabaya!</p>' +
+              '<p class="hero-sub">Cari backdrop, banner, frame, dan booth layak pakai di Surabaya—atau sewakan stok acaramu biar kepakai lagi.</p>' +
               '<form class="hero-search" data-form="hero-search">' +
-                '<input type="text" name="q" placeholder="Mau cari backdrop, roll-up banner, frame, atau booth..." value="' + esc(state.filters.q) + '" />' +
+                '<input type="text" name="q" placeholder="Cari backdrop, roll-up banner, frame, booth..." value="' + esc(state.filters.q) + '" />' +
                 '<select name="category" aria-label="Pilih kategori">' +
                   '<option value="">Semua Kategori</option>' +
                   data.CATEGORIES.map(function (c) {
                     return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
                   }).join('') +
                 '</select>' +
-                '<button type="submit" class="btn btn-primary">Cari Yuk</button>' +
+                '<button type="submit" class="btn btn-primary">Cari</button>' +
               '</form>' +
               '<div class="hero-tags">' +
-                '<span>Sering dicari:</span>' +
+                '<span>Populer:</span>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Backdrop">Backdrop 4×3</button>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Roll-Up">Roll-Up Banner</button>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Photobooth">Frame Photobooth</button>' +
@@ -129,34 +127,19 @@
           '<div class="quickstart-grid">' +
             '<div class="quickstart-card">' +
               '<div>' +
-                '<span class="pill pill-sage" style="margin-bottom:6px;">Untuk Panitia / Seeker</span>' +
-                '<h3>Lagi cari perlengkapan buat acara kampus?</h3>' +
-                '<p>Tinggal filter lokasi Surabaya, cek jadwal bebas bentrok, bandingin harga, lalu ajukan booking.</p>' +
+                '<span class="pill pill-sage" style="margin-bottom:6px;">Panitia / Seeker</span>' +
+                '<h3>Lagi cari perlengkapan acara?</h3>' +
+                '<p>Filter lokasi, jadwal, dan harga lalu ajukan booking.</p>' +
               '</div>' +
-              '<button type="button" class="btn btn-primary" data-action="nav" data-route="explore">Cari Material →</button>' +
+              '<button type="button" class="btn btn-primary" data-action="nav" data-route="explore">Explore →</button>' +
             '</div>' +
             '<div class="quickstart-card alt">' +
               '<div>' +
-                '<span class="pill pill-warn" style="margin-bottom:6px;">Untuk Pemilik / Owner</span>' +
-                '<h3>Punya barang acara nganggur habis event?</h3>' +
-                '<p>Upload foto, pasang harga sewa/jual sendiri, dan pantau permintaan masuk di satu dashboard.</p>' +
+                '<span class="pill pill-warn" style="margin-bottom:6px;">Pemilik / Owner</span>' +
+                '<h3>Punya alat acara nganggur?</h3>' +
+                '<p>Pasang listing gratis dan kelola jadwal di Dashboard.</p>' +
               '</div>' +
               '<button type="button" class="btn btn-sage" data-action="nav" data-route="list-resource">+ Pasang Listing</button>' +
-            '</div>' +
-          '</div>' +
-
-          '<div class="value-strip">' +
-            '<div class="value-step-card">' +
-              '<span class="step-num-circle">1</span>' +
-              '<div><h4>Cari &amp; Bandingkan</h4><p>Filter kategori, area Surabaya, tanggal acara, kondisi, dan anggaran tanpa bingung tanya banyak grup chat.</p></div>' +
-            '</div>' +
-            '<div class="value-step-card">' +
-              '<span class="step-num-circle">2</span>' +
-              '<div><h4>Cek Detail &amp; Aturan Jelas</h4><p>Riwayat pakai, jadwal terbooking, estimasi biaya, dan syarat ambil tampil transparan sebelum booking.</p></div>' +
-            '</div>' +
-            '<div class="value-step-card">' +
-              '<span class="step-num-circle">3</span>' +
-              '<div><h4>Ajukan &amp; Koordinasi</h4><p>Owner konfirmasi lewat Dashboard; serah terima &amp; pembayaran disepakati langsung (tahap MVP).</p></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -165,8 +148,8 @@
       '<section class="section">' +
         '<div class="container">' +
           '<div class="section-head">' +
-            '<div><h2>Kategori Populer</h2><p>Fokus pada perlengkapan acara yang dapat digunakan kembali (bukan barang habis pakai).</p></div>' +
-            '<button type="button" class="btn btn-outline btn-sm" data-action="nav" data-route="explore">Lihat Semua Katalog →</button>' +
+            '<div><h2>Kategori Populer</h2></div>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="nav" data-route="explore">Lihat Semua →</button>' +
           '</div>' +
           '<div class="category-grid">' +
             data.CATEGORIES.map(function (c) {
@@ -175,7 +158,7 @@
                 '<button type="button" class="category-card" data-action="filter-category" data-category="' + esc(c.id) + '">' +
                   '<div class="category-icon">' + categoryIconSvg(c.id) + '</div>' +
                   '<strong>' + esc(c.name) + '</strong>' +
-                  '<span>' + count + ' listing contoh</span>' +
+                  '<span>' + count + ' item</span>' +
                 '</button>';
             }).join('') +
           '</div>' +
@@ -185,8 +168,8 @@
       '<section class="section section-soft">' +
         '<div class="container">' +
           '<div class="section-head">' +
-            '<div><h2>Recommended Resources (Data Contoh MVP)</h2><p>Listing ilustratif area Surabaya untuk menguji pencarian, perbandingan, dan pengajuan booking.</p></div>' +
-            '<button type="button" class="btn btn-outline btn-sm" data-action="nav" data-route="explore">Explore &amp; Filter →</button>' +
+            '<div><h2>Material Siap Pakai di Surabaya</h2></div>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="nav" data-route="explore">Filter Lengkap →</button>' +
           '</div>' +
           '<div class="resource-grid">' +
             recommended.map(function (item) { return renderResourceCard(item); }).join('') +
@@ -196,45 +179,10 @@
 
       '<section class="section">' +
         '<div class="container">' +
-          '<div class="section-head">' +
-            '<div><h2>Alur Penggunaan Platform (UI/UX Flow)</h2><p>Ditampilkan jelas agar penyewa dan pemilik langsung memahami langkah penggunaan dari awal hingga selesai.</p></div>' +
-            '<button type="button" class="btn btn-primary btn-sm" data-action="nav" data-route="business" data-section="flow">Buka Alur Interaktif &amp; Model Bisnis →</button>' +
-          '</div>' +
-          '<div class="flow-board">' +
-            '<div class="flow-role-tabs">' +
-              '<button type="button" class="flow-role-tab ' + (flowRole === 'seeker' ? 'active' : '') + '" data-action="set-home-flow" data-role="seeker">Alur Resource Seeker (Penyewa)</button>' +
-              '<button type="button" class="flow-role-tab ' + (flowRole === 'owner' ? 'active' : '') + '" data-action="set-home-flow" data-role="owner">Alur Resource Owner (Pemilik)</button>' +
-            '</div>' +
-            '<div class="flow-steps-grid">' +
-              flowObj.steps.slice(0, 4).map(function (st) {
-                return '' +
-                  '<div class="flow-node">' +
-                    '<div class="flow-node-top"><span class="flow-step-badge">' + esc(st.stepNumber) + '</span><span class="pill pill-sage">Tahap Awal</span></div>' +
-                    '<h4>' + esc(st.title) + '</h4>' +
-                    '<p>' + esc(st.shortDesc) + '</p>' +
-                  '</div>';
-              }).join('') +
-            '</div>' +
-            '<div class="flow-steps-grid">' +
-              flowObj.steps.slice(4, 8).map(function (st) {
-                return '' +
-                  '<div class="flow-node ' + (st.isDecision ? 'decision' : '') + '">' +
-                    '<div class="flow-node-top"><span class="flow-step-badge">' + esc(st.stepNumber) + '</span><span class="pill ' + (st.isDecision ? 'pill-warn' : 'pill-green') + '">' + (st.isDecision ? 'Titik Keputusan' : 'Tahap Lanjut') + '</span></div>' +
-                    '<h4>' + esc(st.title) + '</h4>' +
-                    '<p>' + esc(st.shortDesc) + '</p>' +
-                  '</div>';
-              }).join('') +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-      '</section>' +
-
-      '<section class="section" style="padding-top: 8px;">' +
-        '<div class="container">' +
           '<div class="owner-cta-banner">' +
             '<div>' +
-              '<h2>Punya material acara yang menganggur setelah event?</h2>' +
-              '<p>Daftarkan backdrop, roll-up banner, frame photobooth, atau booth milik himpunan dan organisasi Anda. Listing dasar gratis agar perlengkapan lebih cepat termanfaatkan kembali.</p>' +
+              '<h2>Punya material acara yang nganggur?</h2>' +
+              '<p>Daftarkan backdrop, banner, frame, atau booth milikmu secara gratis biar termanfaatkan lagi.</p>' +
             '</div>' +
             '<button type="button" class="btn btn-sage btn-lg" data-action="nav" data-route="list-resource">+ List Your Resource</button>' +
           '</div>' +
@@ -446,7 +394,7 @@
             '</div>' +
 
             '<div class="detail-card">' +
-              '<h3 style="margin:0 0 8px;color:var(--green-dark);">Ketentuan ' + (item.transactionType === 'jual' ? 'Pembelian' : 'Sewa') + ' (Clarity Before Commitment)</h3>' +
+              '<h3 style="margin:0 0 8px;color:var(--green-dark);">Ketentuan ' + (item.transactionType === 'jual' ? 'Pembelian' : 'Sewa') + '</h3>' +
               '<ul class="terms-list">' +
                 '<li><strong>Durasi &amp; Ketentuan:</strong> ' + esc(item.rentalTerms.duration) + '</li>' +
                 '<li><strong>Pengambilan &amp; Pengembalian:</strong> ' + esc(item.rentalTerms.pickup) + '</li>' +
@@ -510,15 +458,14 @@
 
                 '<div class="cost-breakdown" id="bk-cost-breakdown">' +
                   '<div class="cost-row"><span>' + (item.transactionType === 'sewa' ? S.formatRupiah(item.price) + ' × ' + days + ' hari' : 'Harga Beli') + '</span><strong>' + S.formatRupiah(baseTotal) + '</strong></div>' +
-                  '<div class="cost-row"><span>Simulasi biaya layanan (5%, tahap lanjutan)</span><span>' + S.formatRupiah(simServiceFee) + ' (belum ditagih di MVP)</span></div>' +
-                  '<div class="cost-row total"><span>Total Estimasi ke Pemilik (MVP)</span><span>' + S.formatRupiah(baseTotal) + '</span></div>' +
+                  '<div class="cost-row total"><span>Estimasi Total</span><span>' + S.formatRupiah(baseTotal) + '</span></div>' +
                 '</div>' +
 
                 '<button type="submit" class="btn btn-primary btn-lg btn-block" ' + (conflict ? 'disabled' : '') + '>Ajukan Booking</button>' +
               '</form>' +
 
               '<div class="mvp-notice">' +
-                '<strong>Batasan Tahap MVP:</strong> Pengajuan ini mengirim permintaan ke Dashboard Pemilik (status <em>Menunggu Konfirmasi</em>). Pembayaran otomatis &amp; pengiriman belum tersedia; kesepakatan dilakukan langsung setelah dikonfirmasi.' +
+                'Pembayaran &amp; pengambilan disepakati langsung setelah pemilik mengonfirmasi jadwal.' +
               '</div>' +
 
               '<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +

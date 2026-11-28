@@ -100,37 +100,42 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 247, 236, 0.94);
+  background: rgba(250, 247, 236, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--border);
+  border-bottom: 2.5px solid var(--border);
+  box-shadow: 0 4px 16px rgba(27, 67, 50, 0.06);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  min-height: 76px;
+  gap: 18px;
+  min-height: 92px;
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  background: none;
-  border: none;
-  padding: 4px 0;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: var(--pure-white);
+  border: 2.5px solid var(--green-dark);
+  border-radius: 20px;
+  padding: 6px 16px;
+  box-shadow: 0 4px 0 var(--lime);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 }
 
 .brand-logo:hover {
-  transform: scale(1.04) rotate(-1.5deg);
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 6px 0 var(--leaf);
 }
 
 .brand-logo-img {
-  height: 50px;
+  height: 64px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 2px 0 rgba(27, 67, 50, 0.08));
 }
 
 .desktop-nav {
@@ -1999,26 +2004,22 @@ textarea.form-control {
 }
 
 .footer-logo-img {
-  height: 58px;
+  height: 68px;
   width: auto;
 }
 
 .footer-tagline {
-  margin: 0 0 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--green-dark);
 }
 
-.footer-disclaimer {
+.footer-note {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
-  background: var(--pure-white);
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  padding: 11px 13px;
 }
 
 .footer-links h4 {
@@ -2200,7 +2201,9 @@ textarea.form-control {
   .mobile-role-bar { display: block; }
   .mobile-nav { display: flex; }
   body { padding-bottom: 70px; }
-  .brand-logo-img { height: 42px; }
+  .brand-logo { padding: 4px 10px; border-radius: 14px; }
+  .brand-logo-img { height: 48px; }
+  .header-inner { min-height: 74px; }
   .hero h1 { font-size: 1.9rem; }
   .hero-search { flex-direction: column; border-radius: 22px; }
   .value-strip, .revenue-grid, .roadmap-grid, .compare-models-grid, .detail-specs-grid {

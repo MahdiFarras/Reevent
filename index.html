@@ -16,41 +16,18 @@
     <header class="top-header" id="top-header">
       <div class="container header-inner">
         <button type="button" class="brand-logo" data-action="nav" data-route="home" aria-label="Re:Event Beranda">
-          <img src="img/logo-reevent.png" alt="Re:Event — Give Event Materials a Second Life" class="brand-logo-img" />
+          <img src="img/logo-reevent.png" alt="Re:Event" class="brand-logo-img" />
         </button>
 
         <nav class="desktop-nav" id="desktop-nav" aria-label="Navigasi Utama"></nav>
 
         <div class="header-actions">
-          <div class="demo-role-wrap" title="Ganti peran demo untuk menguji alur setiap pengguna">
-            <span class="demo-role-label">Demo:</span>
-            <div class="role-switcher" id="role-switcher" role="group" aria-label="Pilih Peran Demo">
-              <button type="button" class="role-btn" data-action="switch-role" data-role="guest">Tamu</button>
-              <button type="button" class="role-btn" data-action="switch-role" data-role="seeker">Seeker</button>
-              <button type="button" class="role-btn" data-action="switch-role" data-role="owner">Owner</button>
-              <button type="button" class="role-btn" data-action="switch-role" data-role="admin">Admin</button>
-            </div>
-          </div>
-
-          <button type="button" class="btn-icon-guide" data-action="open-demo-guide" aria-label="Panduan Skenario Demo" title="Panduan Demo &amp; Alur Cepat">
-            <span class="guide-dot">?</span>
-            <span class="guide-label">Panduan</span>
+          <button type="button" class="btn-icon-guide" data-action="open-demo-guide" aria-label="Mode Demo dan Panduan" title="Ganti Peran Demo &amp; Panduan">
+            <span class="guide-dot">★</span>
+            <span class="guide-label" id="header-demo-badge">Mode Demo</span>
           </button>
 
           <div class="auth-area" id="header-auth-area"></div>
-        </div>
-      </div>
-
-      <!-- Mobile Role Switcher Bar -->
-      <div class="mobile-role-bar">
-        <div class="container mobile-role-inner">
-          <span class="mobile-role-label">Mode Demo:</span>
-          <div class="role-switcher role-switcher-sm" id="mobile-role-switcher">
-            <button type="button" class="role-btn" data-action="switch-role" data-role="guest">Tamu</button>
-            <button type="button" class="role-btn" data-action="switch-role" data-role="seeker">Seeker</button>
-            <button type="button" class="role-btn" data-action="switch-role" data-role="owner">Owner</button>
-            <button type="button" class="role-btn" data-action="switch-role" data-role="admin">Admin</button>
-          </div>
         </div>
       </div>
     </header>
@@ -65,35 +42,32 @@
           <div class="footer-logo-wrap">
             <img src="img/logo-reevent.png" alt="Re:Event" class="footer-logo-img" />
           </div>
-          <p class="footer-tagline">Give Event Materials a Second Life — Ruang seru buat organisasi mahasiswa, panitia kampus, dan komunitas Surabaya untuk saling sewa &amp; jual beli perlengkapan acara yang masih layak pakai.</p>
-          <p class="footer-disclaimer">
-            <strong>Catatan Jujur Tahap MVP:</strong> Website ini adalah prototipe fungsional tahap awal (Kelompok 8 · Sistem Informasi Bisnis A · Departemen Manajemen Bisnis ITS 2026). Data listing, persona, dan simulasi keuangan bersifat ilustratif; pembayaran otomatis, pengiriman terintegrasi, dan penyelesaian sengketa formal belum tersedia di tahap MVP.
-          </p>
+          <p class="footer-tagline">Give Event Materials a Second Life · Sewa &amp; jual beli perlengkapan acara layak pakai di Surabaya.</p>
+          <p class="footer-note">Tahap MVP · Pembayaran &amp; pengambilan disepakati langsung antar pengguna.</p>
         </div>
 
         <div class="footer-links">
-          <h4>Jelajah Platform</h4>
+          <h4>Menu</h4>
           <ul>
             <li><button type="button" class="link-btn" data-action="nav" data-route="home">Beranda</button></li>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="explore">Explore Resources</button></li>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="list-resource">List Your Resource</button></li>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="dashboard">Dashboard Peran</button></li>
+            <li><button type="button" class="link-btn" data-action="nav" data-route="explore">Explore</button></li>
+            <li><button type="button" class="link-btn" data-action="nav" data-route="list-resource">Pasang Listing</button></li>
+            <li><button type="button" class="link-btn" data-action="nav" data-route="dashboard">Dashboard</button></li>
           </ul>
         </div>
 
         <div class="footer-links">
-          <h4>Alur UX &amp; Bisnis</h4>
+          <h4>Info</h4>
           <ul>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="flow">Alur UI/UX Interaktif</button></li>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="revenue">Model Keuntungan &amp; Simulasi BEP</button></li>
-            <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="roadmap">Batasan MVP &amp; Roadmap 2026–2028</button></li>
-            <li><button type="button" class="link-btn" data-action="open-demo-guide">Panduan Demo Cepat</button></li>
+            <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="flow">Alur Penggunaan</button></li>
+            <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="revenue">Model Bisnis</button></li>
+            <li><button type="button" class="link-btn" data-action="open-demo-guide">Mode Demo</button></li>
           </ul>
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>Re:Event · Kelompok 8 SIB (A) · ITS Surabaya 2026</span>
-        <span>Fokus Wilayah Awal: Kampus &amp; Surabaya</span>
+        <span>Re:Event · Surabaya</span>
+        <span>Prototipe MVP</span>
       </div>
     </footer>
 
