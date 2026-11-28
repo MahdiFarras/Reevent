@@ -88,21 +88,21 @@
         '<div class="container">' +
           '<div class="hero-grid">' +
             '<div>' +
-              '<div class="hero-badge">Give Event Materials a Second Life · Fokus Awal Surabaya</div>' +
-              '<h1>Sewa &amp; Jual Beli Material Acara, Bikin Event Makin Mudah</h1>' +
-              '<p class="hero-sub">Platform marketplace prototipe untuk mempertemukan organisasi mahasiswa, panitia acara kampus, dan vendor di Surabaya agar backdrop, banner, frame, dan booth yang masih layak pakai dapat dimanfaatkan kembali.</p>' +
+              '<div class="hero-badge">Give Event Materials a Second Life · Surabaya</div>' +
+              '<h1>Sewa &amp; Jual Material Acara, Bikin Event <span class="hero-highlight">Makin Praktis!</span></h1>' +
+              '<p class="hero-sub">Habis acara daripada backdrop, banner, frame, dan booth cuma numpuk di sekre, yuk putar lagi bareng panitia &amp; komunitas acara se-Surabaya!</p>' +
               '<form class="hero-search" data-form="hero-search">' +
-                '<input type="text" name="q" placeholder="Cari backdrop, roll-up banner, frame photobooth, panggung..." value="' + esc(state.filters.q) + '" />' +
+                '<input type="text" name="q" placeholder="Mau cari backdrop, roll-up banner, frame, atau booth..." value="' + esc(state.filters.q) + '" />' +
                 '<select name="category" aria-label="Pilih kategori">' +
                   '<option value="">Semua Kategori</option>' +
                   data.CATEGORIES.map(function (c) {
                     return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
                   }).join('') +
                 '</select>' +
-                '<button type="submit" class="btn btn-primary">Cari</button>' +
+                '<button type="submit" class="btn btn-primary">Cari Yuk</button>' +
               '</form>' +
               '<div class="hero-tags">' +
-                '<span>Pencarian cepat:</span>' +
+                '<span>Sering dicari:</span>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Backdrop">Backdrop 4×3</button>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Roll-Up">Roll-Up Banner</button>' +
                 '<button type="button" class="tag-chip" data-action="quick-search" data-q="Photobooth">Frame Photobooth</button>' +
@@ -126,18 +126,37 @@
             '</div>' +
           '</div>' +
 
+          '<div class="quickstart-grid">' +
+            '<div class="quickstart-card">' +
+              '<div>' +
+                '<span class="pill pill-sage" style="margin-bottom:6px;">Untuk Panitia / Seeker</span>' +
+                '<h3>Lagi cari perlengkapan buat acara kampus?</h3>' +
+                '<p>Tinggal filter lokasi Surabaya, cek jadwal bebas bentrok, bandingin harga, lalu ajukan booking.</p>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary" data-action="nav" data-route="explore">Cari Material →</button>' +
+            '</div>' +
+            '<div class="quickstart-card alt">' +
+              '<div>' +
+                '<span class="pill pill-warn" style="margin-bottom:6px;">Untuk Pemilik / Owner</span>' +
+                '<h3>Punya barang acara nganggur habis event?</h3>' +
+                '<p>Upload foto, pasang harga sewa/jual sendiri, dan pantau permintaan masuk di satu dashboard.</p>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sage" data-action="nav" data-route="list-resource">+ Pasang Listing</button>' +
+            '</div>' +
+          '</div>' +
+
           '<div class="value-strip">' +
             '<div class="value-step-card">' +
               '<span class="step-num-circle">1</span>' +
-              '<div><h4>Cari &amp; Bandingkan Material</h4><p>Filter berdasarkan kategori, lokasi Surabaya, tanggal acara, kondisi, dan anggaran panitia.</p></div>' +
+              '<div><h4>Cari &amp; Bandingkan</h4><p>Filter kategori, area Surabaya, tanggal acara, kondisi, dan anggaran tanpa bingung tanya banyak grup chat.</p></div>' +
             '</div>' +
             '<div class="value-step-card">' +
               '<span class="step-num-circle">2</span>' +
-              '<div><h4>Ketentuan Jelas Sebelum Booking</h4><p>Lihat riwayat pakai, jadwal yang sudah terisi, estimasi biaya, dan aturan pengambilan.</p></div>' +
+              '<div><h4>Cek Detail &amp; Aturan Jelas</h4><p>Riwayat pakai, jadwal terbooking, estimasi biaya, dan syarat ambil tampil transparan sebelum booking.</p></div>' +
             '</div>' +
             '<div class="value-step-card">' +
               '<span class="step-num-circle">3</span>' +
-              '<div><h4>Ajukan Booking &amp; Koordinasi</h4><p>Pemilik mengonfirmasi ketersediaan di Dashboard; pembayaran &amp; serah terima disepakati langsung (MVP).</p></div>' +
+              '<div><h4>Ajukan &amp; Koordinasi</h4><p>Owner konfirmasi lewat Dashboard; serah terima &amp; pembayaran disepakati langsung (tahap MVP).</p></div>' +
             '</div>' +
           '</div>' +
         '</div>' +

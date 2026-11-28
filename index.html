@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RE:EVENT — Give Event Materials a Second Life</title>
+  <title>Re:Event — Give Event Materials a Second Life</title>
+  <link rel="icon" type="image/png" href="img/logo-reevent.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -14,26 +15,15 @@
     <!-- Top Navigation Header -->
     <header class="top-header" id="top-header">
       <div class="container header-inner">
-        <button type="button" class="brand-logo" data-action="nav" data-route="home" aria-label="RE:EVENT Beranda">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-              <path d="M16 16h5v5" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong>RE:EVENT</strong>
-            <small>Reusable Event Marketplace</small>
-          </span>
+        <button type="button" class="brand-logo" data-action="nav" data-route="home" aria-label="Re:Event Beranda">
+          <img src="img/logo-reevent.png" alt="Re:Event — Give Event Materials a Second Life" class="brand-logo-img" />
         </button>
 
         <nav class="desktop-nav" id="desktop-nav" aria-label="Navigasi Utama"></nav>
 
         <div class="header-actions">
           <div class="demo-role-wrap" title="Ganti peran demo untuk menguji alur setiap pengguna">
-            <span class="demo-role-label">Mode Demo:</span>
+            <span class="demo-role-label">Demo:</span>
             <div class="role-switcher" id="role-switcher" role="group" aria-label="Pilih Peran Demo">
               <button type="button" class="role-btn" data-action="switch-role" data-role="guest">Tamu</button>
               <button type="button" class="role-btn" data-action="switch-role" data-role="seeker">Seeker</button>
@@ -43,7 +33,7 @@
           </div>
 
           <button type="button" class="btn-icon-guide" data-action="open-demo-guide" aria-label="Panduan Skenario Demo" title="Panduan Demo &amp; Alur Cepat">
-            <span>?</span>
+            <span class="guide-dot">?</span>
             <span class="guide-label">Panduan</span>
           </button>
 
@@ -72,25 +62,17 @@
     <footer class="app-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <div class="brand-logo footer-brand-row">
-            <span class="brand-mark brand-mark-sm" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                <path d="M16 16h5v5" />
-              </svg>
-            </span>
-            <strong>RE:EVENT</strong>
+          <div class="footer-logo-wrap">
+            <img src="img/logo-reevent.png" alt="Re:Event" class="footer-logo-img" />
           </div>
-          <p class="footer-tagline">Give Event Materials a Second Life — Prototipe MVP Marketplace Perlengkapan Acara Layak Pakai untuk Organisasi Mahasiswa &amp; Komunitas di Surabaya.</p>
+          <p class="footer-tagline">Give Event Materials a Second Life — Ruang seru buat organisasi mahasiswa, panitia kampus, dan komunitas Surabaya untuk saling sewa &amp; jual beli perlengkapan acara yang masih layak pakai.</p>
           <p class="footer-disclaimer">
-            <strong>Catatan Batasan MVP:</strong> Website ini adalah prototipe fungsional tahap awal (Kelompok 8 · Sistem Informasi Bisnis A · Departemen Manajemen Bisnis ITS 2026). Data listing, persona, dan simulasi keuangan bersifat ilustratif; pembayaran otomatis, pengiriman terintegrasi, dan penyelesaian sengketa formal belum tersedia di tahap MVP.
+            <strong>Catatan Jujur Tahap MVP:</strong> Website ini adalah prototipe fungsional tahap awal (Kelompok 8 · Sistem Informasi Bisnis A · Departemen Manajemen Bisnis ITS 2026). Data listing, persona, dan simulasi keuangan bersifat ilustratif; pembayaran otomatis, pengiriman terintegrasi, dan penyelesaian sengketa formal belum tersedia di tahap MVP.
           </p>
         </div>
 
         <div class="footer-links">
-          <h4>Navigasi Platform</h4>
+          <h4>Jelajah Platform</h4>
           <ul>
             <li><button type="button" class="link-btn" data-action="nav" data-route="home">Beranda</button></li>
             <li><button type="button" class="link-btn" data-action="nav" data-route="explore">Explore Resources</button></li>
@@ -100,17 +82,17 @@
         </div>
 
         <div class="footer-links">
-          <h4>Transparansi Bisnis &amp; UX</h4>
+          <h4>Alur UX &amp; Bisnis</h4>
           <ul>
             <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="flow">Alur UI/UX Interaktif</button></li>
             <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="revenue">Model Keuntungan &amp; Simulasi BEP</button></li>
             <li><button type="button" class="link-btn" data-action="nav" data-route="business" data-section="roadmap">Batasan MVP &amp; Roadmap 2026–2028</button></li>
-            <li><button type="button" class="link-btn" data-action="open-demo-guide">Panduan Demo Skenario</button></li>
+            <li><button type="button" class="link-btn" data-action="open-demo-guide">Panduan Demo Cepat</button></li>
           </ul>
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>RE:EVENT · Kelompok 8 SIB (A) · ITS Surabaya 2026</span>
+        <span>Re:Event · Kelompok 8 SIB (A) · ITS Surabaya 2026</span>
         <span>Fokus Wilayah Awal: Kampus &amp; Surabaya</span>
       </div>
     </footer>
