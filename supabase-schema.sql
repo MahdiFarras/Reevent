@@ -80,9 +80,15 @@ CREATE TABLE IF NOT EXISTS public.reports (
 );
 
 -- =====================================================================
--- Row Level Security (RLS) — Kebijakan Terbuka Khusus Demo Prototipe MVP
+-- Row Level Security (RLS) & Table Privileges untuk role anon/authenticated
 -- Catatan: Saat produksi penuh, perketat policy berdasarkan auth.uid().
 -- =====================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.resources TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.bookings TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.reviews TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.reports TO anon, authenticated;
+
 ALTER TABLE public.resources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.reviews ENABLE ROW LEVEL SECURITY;
