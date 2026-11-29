@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guidebook Presentasi &amp; Penggunaan — Re:Event</title>
+  <link rel="icon" type="image/png" href="img/logo-reevent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .gb-hero {
+      background: linear-gradient(145deg, #FAF7EC 0%, #EAF5DC 100%);
+      border-bottom: 2.5px solid var(--border);
+      padding: 36px 0;
+    }
+    .gb-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .gb-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 28px;
+      padding: 30px 0 60px;
+      align-items: start;
+    }
+    .gb-toc {
+      position: sticky;
+      top: 96px;
+      background: var(--pure-white);
+      border: 2px solid var(--green-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-cute-sm);
+    }
+    .gb-toc h4 {
+      margin: 0 0 10px;
+      color: var(--green-dark);
+      font-size: 1rem;
+    }
+    .gb-toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .gb-toc a:hover {
+      background: var(--sage-light);
+      color: var(--green-dark);
+    }
+    .gb-section {
+      background: var(--pure-white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .gb-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: var(--green-dark);
+    }
+    .gb-quote {
+      background: #F3FAE8;
+      border: 2px solid var(--green-dark);
+      border-left: 6px solid var(--leaf);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .gb-step-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .gb-step-box {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .gb-step-box h4 {
+      margin: 6px 0 4px;
+      color: var(--green-dark);
+      font-size: 1rem;
+    }
+    .gb-step-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .qa-item {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+      background: var(--cream);
+    }
+    .qa-item strong {
+      display: block;
+      color: var(--green-dark);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .qa-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    @media (max-width: 900px) {
+      .gb-layout, .gb-step-list { grid-template-columns: 1fr; }
+      .gb-toc { position: static; }
+    }
+    @media print {
+      .top-header, .gb-toc, .no-print { display: none !important; }
+      .gb-layout { display: block; padding: 0; }
+      .gb-section { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Kembali ke Website Re:Event">
+        <img src="img/logo-reevent.png" alt="Re:Event" class="brand-logo-img" />
+      </a>
+      <div class="header-actions no-print">
+        <a href="index.html" class="btn btn-outline btn-sm">← Buka Website Re:Event</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="gb-hero">
+    <div class="container gb-hero-row">
+      <div>
+        <span class="pill pill-sage" style="margin-bottom:8px;">Guidebook Presentasi &amp; Penggunaan MVP</span>
+        <h1 style="margin:0 0 6px;font-size:2rem;color:var(--green-dark);">Panduan Lengkap Website Re:Event</h1>
+        <p style="margin:0;color:var(--text-muted);font-weight:700;">Kelompok 8 · DB234301 Sistem Informasi Bisnis (A) · Departemen Manajemen Bisnis ITS Surabaya 2026</p>
+      </div>
+      <div style="text-align:right;font-size:0.84rem;font-weight:700;color:var(--text-muted);">
+        <div>Putu Bagus B.P.K (5031251092)</div>
+        <div>Christabela Lintang S. (5031251102)</div>
+        <div>Naomi Khansa A. (5031251138)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="gb-layout">
+      <aside class="gb-toc">
+        <h4>Daftar Isi Guidebook</h4>
+        <a href="#ringkasan">1. Kalimat Pembuka Presentasi</a>
+        <a href="#tahapan">2. Cara Pembuatan (6 Tahap)</a>
+        <a href="#arsitektur">3. Pemetaan Arsitektur ke Kode</a>
+        <a href="#demo">4. Skenario Demo Live (3–5 Mnt)</a>
+        <a href="#monetisasi">5. Strategi Keuntungan Revisi</a>
+        <a href="#qa">6. Bank Q&amp;A Dosen (Anti-Overclaim)</a>
+      </aside>
+
+      <main>
+        <section class="gb-section" id="ringkasan">
+          <h2>1. Ringkasan Eksekutif &amp; Kalimat Pembuka Siap Ucap</h2>
+          <div class="gb-quote">
+            "Bu/Pak, sesuai ruang lingkup Bab 1.3 dan metode Iterative Prototyping pada Bab 3.3, website <strong>Re:Event</strong> kami bangun sebagai prototipe <strong>Minimum Viable Product (MVP)</strong> untuk mempertemukan pemilik perlengkapan acara yang masih layak pakai di Surabaya dengan panitia kampus yang membutuhkannya. Platform ini melayani 3 peran (<strong>Resource Seeker, Resource Owner, dan Admin</strong>), dilengkapi <strong>Peta Alur UI/UX Interaktif</strong> dan <strong>Simulator Model Keuntungan Multi-Stream</strong> agar tidak bergantung pada satu komisi tipis. Seluruh data masih berupa ilustrasi uji coba sebelum pilot launch di Surabaya."
+          </div>
+        </section>
+
+        <section class="gb-section" id="tahapan">
+          <h2>2. Step-by-Step Pembuatan Website (6 Tahap)</h2>
+          <div class="gb-step-list">
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 1</span>
+              <h4>Pemetaan Proposal &amp; PPT</h4>
+              <p>Menerjemahkan 3 aktor (Seeker, Owner, Admin) dan 5 halaman mockup (Beranda, Explore, Detail &amp; Booking, List Resource, Dashboard) ke struktur aplikasi nyata.</p>
+            </div>
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 2</span>
+              <h4>Desain Playful &amp; Logo-Matched</h4>
+              <p>Memproses logo Re:Event menjadi PNG transparan menonjol di bar atas, dipadukan font bulat <strong>Fredoka + Nunito</strong> serta palet Forest, Leaf, Lime, dan Tent Cream.</p>
+            </div>
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 3</span>
+              <h4>Arsitektur Modular Tanpa Server</h4>
+              <p>Memisahkan kode menjadi data, state store, tampilan publik, tampilan bisnis, dashboard, dan router tanpa ES module agar langsung jalan via <code>file://</code> maupun GitHub Pages.</p>
+            </div>
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 4</span>
+              <h4>Logika Transaksi &amp; Anti-Bentrok</h4>
+              <p>Membangun filter multi-kriteria, bandingkan hingga 3 barang, cek bentrok jadwal booking, <em>Auth Gate</em> (simpan draft tanggal), Live Preview, dan KPI Bab 3.4.3.</p>
+            </div>
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 5</span>
+              <h4>Revisi Strategi Keuntungan</h4>
+              <p>Menjawab margin tipis digital dengan 4 stream pendapatan dan simulator BEP interaktif yang dapat digeser langsung saat presentasi.</p>
+            </div>
+            <div class="gb-step-box">
+              <span class="pill pill-sage">Tahap 6</span>
+              <h4>Verifikasi &amp; Push GitHub</h4>
+              <p>Memverifikasi path gambar, sintaks JS, dan konsistensi anti-overclaim, lalu mempublikasikan ke repository GitHub <code>MahdiFarras/Reevent</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="gb-section" id="arsitektur">
+          <h2>3. Pemetaan Arsitektur Laporan (Bab 3.1) ke File Kode</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Komponen Laporan</th><th>Fungsi Utama</th><th>File di Folder <code>re-event/</code></th></tr></thead>
+              <tbody>
+                <tr><td><strong>User Layer</strong></td><td>Antarmuka desktop &amp; mobile untuk Tamu, Seeker, Owner, Admin.</td><td><code>index.html</code>, <code>css/style.css</code>, <code>js/views-*.js</code></td></tr>
+                <tr><td><strong>Application Layer</strong></td><td>Routing, filter, cek bentrok jadwal, auth gate, booking, simulator BEP.</td><td><code>js/store.js</code>, <code>js/app.js</code></td></tr>
+                <tr><td><strong>Data Layer</strong></td><td>Data contoh Surabaya (8 aktif + 1 moderasi), persona, booking, ulasan.</td><td><code>js/data.js</code>, <code>localStorage</code></td></tr>
+                <tr><td><strong>Administration</strong></td><td>Moderasi listing, tindak lanjut laporan, dan KPI Bab 3.4.3.</td><td><code>js/views-dashboard.js</code> (Admin)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="gb-section" id="demo">
+          <h2>4. Alur Demo Live Saat Presentasi (3–5 Menit)</h2>
+          <ol class="terms-list" style="margin-top:8px;">
+            <li><strong>Beranda (30 dtk):</strong> Tunjukkan logo Re:Event di bar atas, pencarian cepat, dan 2 kartu Quick-Start (Panitia vs Pemilik).</li>
+            <li><strong>Explore &amp; Bandingkan (45 dtk):</strong> Filter kategori/lokasi Surabaya, centang <strong>+ Bandingkan</strong> pada 2–3 barang, lalu buka modal perbandingan.</li>
+            <li><strong>Detail, Cek Bentrok &amp; Auth Gate (45 dtk):</strong> Buka <em>Backdrop Panggung 4×3 m</em> dalam Mode Tamu → pilih tanggal → klik <strong>Ajukan Booking</strong> → login 1-klik <em>Dinda (Seeker)</em> (tanggal tetap tersimpan) → kirim booking.</li>
+            <li><strong>Dashboard Owner &amp; Pasang Listing (45 dtk):</strong> Klik <strong>Mode Demo → Owner (Raka)</strong> → klik <strong>Terima</strong> lalu <strong>Tandai Selesai</strong>. Buka <strong>Pasang Listing</strong> untuk menunjukkan <strong>Live Preview</strong> real-time.</li>
+            <li><strong>Admin &amp; KPI Evaluasi (30 dtk):</strong> Klik <strong>Mode Demo → Admin</strong> → setujui listing pending → buka tab <strong>Evaluasi Kinerja MVP</strong> (Success Rate % &amp; Waktu Cari).</li>
+            <li><strong>Menu Tentang (45 dtk):</strong> Tunjukkan <strong>Peta Alur UI/UX Interaktif</strong> (klik node → coba layar) dan geser slider <strong>Simulator Model Keuntungan Multi-Stream</strong>.</li>
+          </ol>
+          <div class="mvp-notice">
+            <strong>Tips Cepat:</strong> Sebelum mulai presentasi, klik tombol <strong>Mode Demo → Reset Demo</strong> di pojok kanan atas website agar semua data kembali ke kondisi awal yang bersih.
+          </div>
+        </section>
+
+        <section class="gb-section" id="monetisasi">
+          <h2>5. Ringkasan Revisi Model Keuntungan (Mengatasi Margin Tipis)</h2>
+          <p style="margin:0 0 12px;color:var(--text-muted);font-weight:600;">Model awal laporan (hanya 10% fee transaksi → BEP 67 trx/bln) rentan rugi di volume rendah dan rawan <em>bypass</em> ke WhatsApp. Revisi strategi membagi monetisasi menjadi 4 stream realistis:</p>
+          <div class="gb-step-list">
+            <div class="gb-step-box"><h4>1. Biaya Layanan Ringan (3%–5%)</h4><p>Diterapkan pasca-validasi agar tidak mendorong user pindah ke luar platform.</p></div>
+            <div class="gb-step-box"><h4>2. Slot Sorotan Vendor (Rp20rb/slot)</h4><p>Listing dasar UKM/HIMA tetap GRATIS; vendor/EO opsional membeli sorotan saat puncak acara.</p></div>
+            <div class="gb-step-box"><h4>3. Vendor Pro (Rp60rb/bln, Lanjutan)</h4><p>Pendapatan berulang untuk vendor multi-aset (kelola stok &amp; jadwal terpusat).</p></div>
+            <div class="gb-step-box"><h4>4. Referral Cetak &amp; Angkut Surabaya</h4><p>Komisi referral dari mitra cetak kain banner/backdrop &amp; jasa pikap lokal.</p></div>
+          </div>
+        </section>
+
+        <section class="gb-section" id="qa">
+          <h2>6. Bank Pertanyaan Kritis Dosen &amp; Jawaban Anti-Overclaim</h2>
+          <div class="qa-item">
+            <strong>Q1. "Untung bisnis digital itu tipis, Re:Event ambil untung dari mana?"</strong>
+            <p>Kami tidak hanya bergantung pada komisi transaksi 10%. Kami kombinasikan slot sorotan vendor musiman, langganan Vendor Pro (tahap lanjutan), referral percetakan/jasa angkut lokal, dan fee layanan ringan 3%–5%—sementara listing dasar organisasi mahasiswa tetap gratis untuk menjaga suplai.</p>
+          </div>
+          <div class="qa-item">
+            <strong>Q2. "Kalau bayarnya masih di luar sistem, nanti user deal langsung di WhatsApp dong?"</strong>
+            <p>Risiko bypass memang ada di tahap MVP. Karena itu sumber pendapatan utama jangka pendek diarahkan ke slot sorotan vendor dan referral cetak/angkut yang tidak bergantung pada transaksi tertutup di dalam web, ditambah nilai kalender anti-bentrok &amp; ulasan organisasi.</p>
+          </div>
+          <div class="qa-item">
+            <strong>Q3. "Apakah angka BEP dan data katalog ini sudah riil?"</strong>
+            <p>Belum. Seluruh listing Surabaya, persona, dan simulator keuangan adalah data contoh/asumsi perancangan MVP yang wajib divalidasi lewat survei kesediaan membayar dan pilot launch terbatas di Surabaya.</p>
+          </div>
+          <div class="qa-item">
+            <strong>Q4. "Apa bedanya Re:Event dengan Perkap.com, Laksana, dan Haiko Event?"</strong>
+            <p>Kompetitor menyewakan stok komersial miliknya sendiri (audio, furniture korporat, atau produksi penuh). Re:Event fokus mempertemukan pemilik barang pasca-acara kampus (backdrop, banner, frame, booth) agar bisa digunakan kembali sesuai prinsip ekonomi sirkular.</p>
+          </div>
+          <div class="qa-item">
+            <strong>Q5. "Kenapa pembayaran otomatis dan kurir belum ada?"</strong>
+            <p>Sesuai batasan MVP Bab 1.3, kami memprioritaskan validasi alur pencarian, ketersediaan, dan booking terlebih dahulu sebelum masuk ke biaya integrasi payment gateway dan logistik di tahap pengembangan lanjutan.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
