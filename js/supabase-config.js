@@ -1,9 +1,8 @@
 /*
  * Konfigurasi Supabase untuk Re:Event (Client-Side)
- * PENTING: Hanya isi "anon" / "publishable" key publik di sini.
- * JANGAN pernah memasukkan Database Password atau service_role key ke file frontend!
+ * Menggunakan Publishable Key publik (aman untuk browser dengan RLS aktif).
  */
 window.REEVENT_SUPABASE = {
   url: 'https://xymuwspymjmwcuuxtikm.supabase.co',
-  anonKey: '' // Tempel anon/publishable key dari Supabase -> Project Settings -> API Keys
+  anonKey: 'sb_publishable_R0tgMLzkAuatjVmzuGnrBQ_mHDEtk2N'
 };

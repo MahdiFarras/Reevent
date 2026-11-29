@@ -117,11 +117,14 @@
     var cfg = getSbConfig();
     if (!cfg.url || !cfg.anonKey) return Promise.resolve(null);
     var opts = options || {};
-    var headers = Object.assign({
+    var baseHeaders = {
       'apikey': cfg.anonKey,
-      'Authorization': 'Bearer ' + cfg.anonKey,
       'Content-Type': 'application/json'
-    }, opts.headers || {});
+    };
+    if (cfg.anonKey.indexOf('eyJ') === 0) {
+      baseHeaders['Authorization'] = 'Bearer ' + cfg.anonKey;
+    }
+    var headers = Object.assign(baseHeaders, opts.headers || {});
     return fetch(cfg.url + '/rest/v1/' + path, {
       method: opts.method || 'GET',
       headers: headers,
