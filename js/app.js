@@ -178,10 +178,14 @@
 
   function openDemoGuideModal() {
     var activeRole = S.getState().currentUser ? S.getState().currentUser.role : 'guest';
+    var db = S.getDbStatus();
     openModal(
       '<div class="modal-head">' +
         '<h3>Mode Demo &amp; Panduan Cepat</h3>' +
         '<button type="button" class="modal-close" data-action="close-modal">×</button>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">' +
+        '<span class="pill ' + (db.mode === 'supabase' ? 'pill-green' : 'pill-warn') + '">DB: ' + esc(db.message) + '</span>' +
       '</div>' +
       '<div style="background:var(--bg-soft);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px;">' +
         '<small style="display:block;font-weight:800;color:var(--green-dark);margin-bottom:8px;">Ganti Peran 1-Klik:</small>' +
@@ -823,4 +827,7 @@
 
   parseInitialHash();
   render();
+  S.syncFromSupabase(function (connected) {
+    if (connected) render();
+  });
 })();

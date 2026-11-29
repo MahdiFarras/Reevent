@@ -95,6 +95,236 @@
   }
 
   var state = loadState();
+  var dbStatus = {
+    mode: 'local', // 'supabase' | 'local'
+    message: 'Lokal Browser (isi anonKey Supabase untuk sinkronisasi cloud)'
+  };
+
+  function getSbConfig() {
+    var cfg = window.REEVENT_SUPABASE || {};
+    return {
+      url: (cfg.url || '').replace(/\/+$/, ''),
+      anonKey: (cfg.anonKey || '').trim()
+    };
+  }
+
+  function sbEnabled() {
+    var cfg = getSbConfig();
+    return Boolean(cfg.url && cfg.anonKey);
+  }
+
+  function sbFetch(path, options) {
+    var cfg = getSbConfig();
+    if (!cfg.url || !cfg.anonKey) return Promise.resolve(null);
+    var opts = options || {};
+    var headers = Object.assign({
+      'apikey': cfg.anonKey,
+      'Authorization': 'Bearer ' + cfg.anonKey,
+      'Content-Type': 'application/json'
+    }, opts.headers || {});
+    return fetch(cfg.url + '/rest/v1/' + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (res.status === 204) return null;
+      return res.json();
+    });
+  }
+
+  function resourceToRow(r) {
+    return {
+      id: r.id,
+      name: r.name,
+      category: r.category,
+      transaction_type: r.transactionType,
+      price: Number(r.price) || 0,
+      condition: r.condition,
+      location: r.location,
+      dimensions: r.dimensions || 'Standar',
+      units_available: Number(r.unitsAvailable) || 1,
+      availability_status: r.availabilityStatus || 'Tersedia',
+      available_from: r.availableFrom || null,
+      available_to: r.availableTo || null,
+      owner_id: r.ownerId,
+      owner_name: r.ownerName,
+      owner_org: r.ownerOrg || '',
+      is_promoted: Boolean(r.isPromoted),
+      moderation_status: r.moderationStatus || 'approved',
+      is_draft: Boolean(r.isDraft),
+      description: r.description || '',
+      usage_history: r.usageHistory || '',
+      rental_terms: r.rentalTerms || {},
+      images: r.images || []
+    };
+  }
+
+  function rowToResource(row, reviewsList) {
+    var terms = row.rental_terms || {};
+    var imgs = Array.isArray(row.images) && row.images.length ? row.images : ['img/backdrop-panggung.svg'];
+    return {
+      id: row.id,
+      name: row.name,
+      category: row.category,
+      transactionType: row.transaction_type || 'sewa',
+      price: Number(row.price) || 0,
+      condition: row.condition || 'Baik',
+      location: row.location || 'Surabaya',
+      dimensions: row.dimensions || 'Standar',
+      unitsAvailable: Number(row.units_available) || 1,
+      availabilityStatus: row.availability_status || 'Tersedia',
+      availableFrom: row.available_from || '2026-11-28',
+      availableTo: row.available_to || '2027-06-30',
+      ownerId: row.owner_id,
+      ownerName: row.owner_name,
+      ownerOrg: row.owner_org || '',
+      isPromoted: Boolean(row.is_promoted),
+      moderationStatus: row.moderation_status || 'approved',
+      isDraft: Boolean(row.is_draft),
+      description: row.description || '',
+      usageHistory: row.usage_history || '',
+      rentalTerms: {
+        duration: terms.duration || 'Sesuai kesepakatan.',
+        pickup: terms.pickup || 'Pengambilan di Surabaya.',
+        damage: terms.damage || 'Tanggung jawab penyewa.'
+      },
+      images: imgs,
+      reviews: reviewsList || [],
+      createdAt: (row.created_at || '').slice(0, 10)
+    };
+  }
+
+  function bookingToRow(b) {
+    return {
+      id: b.id,
+      resource_id: b.resourceId,
+      resource_name: b.resourceName,
+      transaction_type: b.transactionType || 'sewa',
+      owner_id: b.ownerId,
+      owner_name: b.ownerName,
+      seeker_id: b.seekerId,
+      seeker_name: b.seekerName,
+      seeker_org: b.seekerOrg || '',
+      event_name: b.eventName,
+      start_date: b.startDate,
+      end_date: b.endDate,
+      days: Number(b.days) || 1,
+      unit_price: Number(b.unitPrice) || 0,
+      estimated_total: Number(b.estimatedTotal) || 0,
+      notes: b.notes || '',
+      status: b.status || 'Menunggu Konfirmasi',
+      reviewed: Boolean(b.reviewed),
+      created_at: b.createdAt || new Date().toISOString().slice(0, 10)
+    };
+  }
+
+  function rowToBooking(row) {
+    return {
+      id: row.id,
+      resourceId: row.resource_id,
+      resourceName: row.resource_name,
+      transactionType: row.transaction_type || 'sewa',
+      ownerId: row.owner_id,
+      ownerName: row.owner_name,
+      seekerId: row.seeker_id,
+      seekerName: row.seeker_name,
+      seekerOrg: row.seeker_org || '',
+      eventName: row.event_name,
+      startDate: row.start_date,
+      endDate: row.end_date,
+      days: Number(row.days) || 1,
+      unitPrice: Number(row.unit_price) || 0,
+      estimatedTotal: Number(row.estimated_total) || 0,
+      notes: row.notes || '',
+      status: row.status || 'Menunggu Konfirmasi',
+      reviewed: Boolean(row.reviewed),
+      createdAt: row.created_at || ''
+    };
+  }
+
+  function reportToRow(rep) {
+    return {
+      id: rep.id,
+      resource_id: rep.resourceId,
+      resource_name: rep.resourceName,
+      reporter_name: rep.reporterName,
+      reason: rep.reason,
+      detail: rep.detail,
+      status: rep.status || 'Terbuka',
+      created_at: rep.createdAt || new Date().toISOString().slice(0, 10)
+    };
+  }
+
+  function rowToReport(row) {
+    return {
+      id: row.id,
+      resourceId: row.resource_id,
+      resourceName: row.resource_name,
+      reporterName: row.reporter_name,
+      reason: row.reason,
+      detail: row.detail,
+      status: row.status || 'Terbuka',
+      createdAt: row.created_at || ''
+    };
+  }
+
+  function syncFromSupabase(onDone) {
+    if (!sbEnabled()) {
+      dbStatus = { mode: 'local', message: 'Lokal Browser (belum isi anonKey Supabase)' };
+      if (typeof onDone === 'function') onDone(false);
+      return Promise.resolve(false);
+    }
+
+    return Promise.all([
+      sbFetch('resources?select=*&order=created_at.desc'),
+      sbFetch('bookings?select=*&order=created_at.desc'),
+      sbFetch('reviews?select=*&order=created_at.desc'),
+      sbFetch('reports?select=*&order=created_at.desc')
+    ]).then(function (results) {
+      var resRows = results[0] || [];
+      var bkRows = results[1] || [];
+      var revRows = results[2] || [];
+      var repRows = results[3] || [];
+
+      var revMap = {};
+      revRows.forEach(function (rv) {
+        if (!revMap[rv.resource_id]) revMap[rv.resource_id] = [];
+        revMap[rv.resource_id].push({
+          id: rv.id,
+          author: rv.author,
+          rating: Number(rv.rating) || 5,
+          date: rv.date || '',
+          comment: rv.comment
+        });
+      });
+
+      if (resRows.length > 0) {
+        state.resources = resRows.map(function (row) { return rowToResource(row, revMap[row.id] || []); });
+      }
+      state.bookings = bkRows.map(rowToBooking);
+      state.reports = repRows.map(rowToReport);
+      dbStatus = { mode: 'supabase', message: 'Supabase Cloud Terhubung (' + resRows.length + ' listing, ' + bkRows.length + ' booking)' };
+      save();
+      if (typeof onDone === 'function') onDone(true);
+      return true;
+    }).catch(function (err) {
+      dbStatus = { mode: 'local', message: 'Fallback Lokal (gagal akses Supabase: ' + err.message + ')' };
+      if (typeof onDone === 'function') onDone(false);
+      return false;
+    });
+  }
+
+  function getDbStatus() {
+    return dbStatus;
+  }
+
+  function sbWriteSilent(path, options) {
+    if (!sbEnabled()) return;
+    sbFetch(path, options).catch(function () {
+      // Keep optimistic local state if offline
+    });
+  }
 
   function save() {
     try {
@@ -308,6 +538,7 @@
     state.bookings.unshift(booking);
     state.pendingBookingDraft = null;
     save();
+    sbWriteSilent('bookings', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: bookingToRow(booking) });
     return { ok: true, booking: booking };
   }
 
@@ -316,6 +547,7 @@
     if (!bk) return false;
     bk.status = newStatus;
     save();
+    sbWriteSilent('bookings?id=eq.' + encodeURIComponent(bookingId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { status: newStatus } });
     return true;
   }
 
@@ -323,15 +555,22 @@
     var item = getResourceById(resourceId);
     var bk = state.bookings.find(function (b) { return b.id === bookingId; });
     if (!item || !bk) return false;
-    item.reviews.unshift({
+    var rev = {
       id: 'rev-' + Date.now(),
       author: state.currentUser ? state.currentUser.name : bk.seekerName,
       rating: Number(rating) || 5,
       date: new Date().toISOString().slice(0, 10),
       comment: comment.trim()
-    });
+    };
+    item.reviews.unshift(rev);
     bk.reviewed = true;
     save();
+    sbWriteSilent('reviews', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: { id: rev.id, resource_id: resourceId, author: rev.author, rating: rev.rating, date: rev.date, comment: rev.comment }
+    });
+    sbWriteSilent('bookings?id=eq.' + encodeURIComponent(bookingId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { reviewed: true } });
     return true;
   }
 
@@ -363,6 +602,7 @@
       existing.moderationStatus = modStatus;
       existing.availabilityStatus = opts.asDraft ? 'Draft' : 'Tersedia';
       save();
+      sbWriteSilent('resources?id=eq.' + encodeURIComponent(existing.id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: resourceToRow(existing) });
       return existing;
     }
 
@@ -395,6 +635,7 @@
 
     state.resources.unshift(created);
     save();
+    sbWriteSilent('resources', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: resourceToRow(created) });
     return created;
   }
 
@@ -408,6 +649,7 @@
       item.availabilityStatus = 'Nonaktif';
     }
     save();
+    sbWriteSilent('resources?id=eq.' + encodeURIComponent(resourceId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { is_draft: item.isDraft, availability_status: item.availabilityStatus } });
     return item;
   }
 
@@ -416,12 +658,14 @@
     if (!item) return null;
     item.isPromoted = !item.isPromoted;
     save();
+    sbWriteSilent('resources?id=eq.' + encodeURIComponent(resourceId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { is_promoted: item.isPromoted } });
     return item;
   }
 
   function deleteListing(resourceId) {
     state.resources = state.resources.filter(function (r) { return r.id !== resourceId; });
     save();
+    sbWriteSilent('resources?id=eq.' + encodeURIComponent(resourceId), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
   }
 
   function moderateListing(resourceId, decision) {
@@ -433,12 +677,13 @@
       item.availabilityStatus = 'Tersedia';
     }
     save();
+    sbWriteSilent('resources?id=eq.' + encodeURIComponent(resourceId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { moderation_status: item.moderationStatus, is_draft: item.isDraft, availability_status: item.availabilityStatus } });
     return true;
   }
 
   function submitReport(resourceId, reason, detail) {
     var item = getResourceById(resourceId);
-    state.reports.unshift({
+    var rep = {
       id: 'rep-' + Date.now(),
       resourceId: resourceId,
       resourceName: item ? item.name : 'Listing',
@@ -447,8 +692,10 @@
       detail: detail.trim(),
       status: 'Terbuka',
       createdAt: new Date().toISOString().slice(0, 10)
-    });
+    };
+    state.reports.unshift(rep);
     save();
+    sbWriteSilent('reports', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: reportToRow(rep) });
   }
 
   function resolveReport(reportId) {
@@ -456,6 +703,7 @@
     if (!rep) return false;
     rep.status = 'Selesai Ditinjau';
     save();
+    sbWriteSilent('reports?id=eq.' + encodeURIComponent(reportId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { status: 'Selesai Ditinjau' } });
     return true;
   }
 
@@ -537,6 +785,8 @@
     toggleFavorite: toggleFavorite,
     toggleCompare: toggleCompare,
     clearCompare: clearCompare,
-    getKpis: getKpis
+    getKpis: getKpis,
+    syncFromSupabase: syncFromSupabase,
+    getDbStatus: getDbStatus
   };
 })();
