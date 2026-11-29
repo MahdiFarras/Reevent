@@ -938,18 +938,19 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .resource-price {
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--green-dark);
 }
 
 .resource-price small {
   font-family: var(--font);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -958,19 +959,21 @@ a {
   display: flex;
   gap: 6px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .compare-toggle {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: var(--green-dark);
   background: var(--bg-soft);
   border: 1.5px solid var(--border-strong);
   border-radius: 999px;
-  padding: 6px 10px;
+  padding: 5px 9px;
+  white-space: nowrap;
 }
 
 .compare-toggle.active {
@@ -1141,6 +1144,8 @@ a {
 
 .form-control {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 10px 13px;
@@ -1149,6 +1154,24 @@ a {
   background: var(--pure-white);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.date-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-sub-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.explore-layout .resource-grid {
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
 }
 
 .form-control:focus {

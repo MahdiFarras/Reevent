@@ -260,9 +260,9 @@
 
             '<div class="filter-group">' +
               '<span class="filter-group-title">Cek Jadwal Bebas Bentrok</span>' +
-              '<div class="input-row-2">' +
-                '<input type="date" class="form-control" data-filter="dateStart" value="' + esc(f.dateStart) + '" aria-label="Tanggal Mulai" />' +
-                '<input type="date" class="form-control" data-filter="dateEnd" value="' + esc(f.dateEnd) + '" aria-label="Tanggal Selesai" />' +
+              '<div class="date-stack">' +
+                '<div><small class="field-sub-label">Tanggal Mulai</small><input type="date" class="form-control" data-filter="dateStart" value="' + esc(f.dateStart) + '" aria-label="Tanggal Mulai" /></div>' +
+                '<div><small class="field-sub-label">Tanggal Selesai</small><input type="date" class="form-control" data-filter="dateEnd" value="' + esc(f.dateEnd) + '" aria-label="Tanggal Selesai" /></div>' +
               '</div>' +
             '</div>' +
 
